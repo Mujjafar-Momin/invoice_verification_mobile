@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp"
+    app:cardUseCompatPadding="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Position Header -->
+        <TextView
+            android:id="@+id/tvPosition"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Result #1"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#000000"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Captured Image -->
+        <ImageView
+            android:id="@+id/imgCaptured"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scaleType="centerCrop"
+            android:layout_marginBottom="16dp"
+            android:background="#E0E0E0"
+            android:contentDescription="Captured product image"/>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#E0E0E0"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Product Details Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Product Details"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Batch Number -->
+        <TextView
+            android:id="@+id/tvBatch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Batch: -"
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="6dp"
+            android:drawableStart="@android:drawable/ic_menu_edit"
+            android:drawablePadding="8dp"/>
+
+        <!-- MRP -->
+        <TextView
+            android:id="@+id/tvMrp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MRP: -"
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="6dp"
+            android:drawableStart="@android:drawable/ic_menu_edit"
+            android:drawablePadding="8dp"/>
+
+        <!-- Expiry Date -->
+        <TextView
+            android:id="@+id/tvExpiry"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Expiry: -"
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="6dp"
+            android:drawableStart="@android:drawable/ic_menu_my_calendar"
+            android:drawablePadding="8dp"/>
+
+        <!-- Manufacturing Date -->
+        <TextView
+            android:id="@+id/tvMfg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mfg: -"
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="12dp"
+            android:drawableStart="@android:drawable/ic_menu_my_calendar"
+            android:drawablePadding="8dp"/>
+
+        <!-- Barcodes Section -->
+        <TextView
+            android:id="@+id/tvBarcodes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Barcodes:\n• 1234567890"
+            android:textSize="14sp"
+            android:textColor="#FFFFFF"
+            android:lineSpacingExtra="4dp"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

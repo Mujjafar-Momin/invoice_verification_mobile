@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:background="#FAFAFA"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/retake_capture_imageview"
+        android:layout_width="match_parent"
+        android:layout_marginTop="20dp"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_height="250dp" />
+
+    <ImageView
+        android:id="@+id/retake_capture_overlayview"
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:layout_marginLeft="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginRight="20dp" />
+
+    <ScrollView
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:layout_below="@+id/retake_capture_imageview">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+
+            <LinearLayout
+                android:id="@+id/editQTyB"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tvName"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                android:weightSum="10">
+
+                <TextView
+                    android:id="@+id/textView2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/result_view"
+                    android:layout_marginStart="9dp"
+                    android:layout_marginTop="15dp"
+                    android:text="Batch No:"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    android:textColor="#121212"
+                    android:textSize="17dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <EditText
+                        android:id="@+id/mnBatch"
+                        android:layout_width="235dp"
+                        android:layout_height="55dp"
+                        android:textColor="@color/black"
+                        android:layout_below="@+id/textView"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/et_custom"
+                        android:focusable="true"
+                        android:hint="Batch No"
+                        android:padding="15dp" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/list"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                    <TextView
+                        android:id="@+id/noBatchFound"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="25dp"
+                        android:text="No Batch no. found !"
+                        android:visibility="gone"
+                        />
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+            <!--                <ImageView-->
+            <!--                    android:id="@+id/searchBtn"-->
+            <!--                    android:layout_width="34dp"-->
+            <!--                    android:layout_height="match_parent"-->
+            <!--                    android:layout_alignParentRight="true"-->
+            <!--                    android:layout_centerVertical="true"-->
+            <!--                    android:layout_marginLeft="10dp"-->
+            <!--                    android:src="@drawable/ic_baseline_search_24" />-->
+
+
+            <LinearLayout
+                android:id="@+id/editNameB"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tvName"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="15dp"
+                android:orientation="horizontal"
+                android:weightSum="10">
+
+                <TextView
+                    android:id="@+id/textView1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/result_view"
+                    android:layout_marginStart="9dp"
+                    android:text="Name:"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    android:textColor="#121212"
+                    android:textSize="17dp" />
+
+                <EditText
+                    android:id="@+id/tvSku"
+                    android:layout_width="235dp"
+                    android:layout_height="55dp"
+                    android:layout_below="@+id/textView"
+                    android:textColor="@color/black"
+                    android:layout_marginStart="40dp"
+                    android:background="@drawable/et_custom"
+                    android:focusable="true"
+                    android:hint="Enter product name"
+                    android:padding="15dp" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:visibility="gone"
+                android:id="@+id/editExpiry"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@+id/editQTyB"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="15dp"
+                android:orientation="horizontal"
+                android:weightSum="10">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="5"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/textView3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/result_view"
+                        android:layout_marginStart="9dp"
+                        android:text="Exp-Date:"
+                        android:textAppearance="?android:attr/textAppearanceMedium"
+                        android:textColor="#121212"
+                        android:textSize="17dp" />
+
+                    <EditText
+                        android:id="@+id/mnExpiry"
+                        android:layout_width="150dp"
+                        android:layout_height="55dp"
+                        android:layout_below="@+id/textView"
+                        android:textColor="@color/black"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/et_custom"
+                        android:focusable="true"
+                        android:hint="MM/YYYY"
+                        android:padding="15dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="5"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/textView4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/result_view"
+                        android:layout_marginStart="9dp"
+                        android:text="MFG-Date:"
+                        android:textAppearance="?android:attr/textAppearanceMedium"
+                        android:textColor="#121212"
+                        android:textSize="17dp" />
+
+                    <EditText
+                        android:id="@+id/mnMfg"
+                        android:layout_width="150dp"
+                        android:layout_height="55dp"
+                        android:layout_below="@+id/textView"
+                        android:textColor="@color/black"
+
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/et_custom"
+                        android:focusable="true"
+                        android:hint="MM/YYYY"
+                        android:padding="15dp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+            <!--            <LinearLayout-->
+            <!--                android:id="@+id/editMFG"-->
+            <!--                android:layout_width="match_parent"-->
+            <!--                android:layout_height="wrap_content"-->
+            <!--                android:layout_below="@+id/editExpiry"-->
+            <!--                android:layout_marginHorizontal="20dp"-->
+            <!--                android:layout_marginTop="10dp"-->
+            <!--                android:orientation="horizontal"-->
+            <!--                android:weightSum="10">-->
+
+            <!--                <TextView-->
+            <!--                    android:id="@+id/textView4"-->
+            <!--                    android:layout_width="wrap_content"-->
+            <!--                    android:layout_height="wrap_content"-->
+            <!--                    android:layout_below="@+id/result_view"-->
+            <!--                    android:text="MFG-Date:"-->
+            <!--                    android:textAppearance="?android:attr/textAppearanceMedium"-->
+            <!--                    android:textColor="#121212"-->
+            <!--                    android:textSize="17dp" />-->
+
+            <!--                <EditText-->
+            <!--                    android:id="@+id/mnMfg"-->
+            <!--                    android:layout_width="150dp"-->
+            <!--                    android:layout_height="55dp"-->
+            <!--                    android:layout_below="@+id/textView"-->
+            <!--                    android:layout_marginStart="15dp"-->
+            <!--                    android:background="@drawable/et_custom"-->
+            <!--                    android:focusable="true"-->
+            <!--                    android:hint="MM/YYYY"-->
+            <!--                    android:padding="15dp" />-->
+
+            <!--            </LinearLayout>-->
+
+
+            <LinearLayout
+                android:id="@+id/editMRP"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@+id/editMFG"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="15dp"
+                android:orientation="horizontal"
+                android:weightSum="10">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="5"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/textView5"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/result_view"
+                        android:layout_marginStart="9dp"
+                        android:text="MRP:"
+                        android:textAppearance="?android:attr/textAppearanceMedium"
+                        android:textColor="#121212"
+                        android:textSize="17dp" />
+
+                    <EditText
+                        android:id="@+id/mnMrp"
+                        android:layout_width="150dp"
+                        android:layout_height="55dp"
+                        android:layout_below="@+id/textView"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/et_custom"
+                        android:focusable="true"
+                        android:hint="MRP"
+                        android:inputType="date"
+                        android:textColor="@color/black"
+
+                        android:padding="15dp" />
+
+                    <EditText
+                        android:id="@+id/mnqtyconverter"
+                        android:layout_width="150dp"
+                        android:layout_height="55dp"
+                        android:layout_below="@+id/textView"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/et_custom"
+                        android:focusable="true"
+                        android:visibility="gone"
+                        android:hint="MRP"
+                        android:inputType="date"
+                        android:textColor="@color/black"
+
+                        android:padding="15dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="5"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/textView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/result_view"
+                        android:layout_marginStart="9dp"
+                        android:text="Total Quantity:"
+                        android:textAppearance="?android:attr/textAppearanceMedium"
+                        android:textColor="#121212"
+                        android:textSize="17dp" />
+
+                    <EditText
+                        android:id="@+id/mnQty"
+                        android:layout_width="150dp"
+                        android:layout_height="55dp"
+                        android:layout_below="@+id/textView"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/et_custom"
+                        android:hint="Enter Quantity"
+                        android:textColor="@color/black"
+
+                        android:inputType="number"
+                        android:padding="15dp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!--            <LinearLayout-->
+            <!--                android:id="@+id/editBatch"-->
+            <!--                android:layout_width="match_parent"-->
+            <!--                android:layout_height="wrap_content"-->
+            <!--                android:layout_below="@+id/editMRP"-->
+            <!--                android:layout_marginHorizontal="20dp"-->
+            <!--                android:layout_marginTop="10dp"-->
+            <!--                android:orientation="horizontal"-->
+            <!--                android:weightSum="10">-->
+
+            <!--                <TextView-->
+            <!--                    android:id="@+id/textView"-->
+            <!--                    android:layout_width="wrap_content"-->
+            <!--                    android:layout_height="wrap_content"-->
+            <!--                    android:layout_below="@+id/result_view"-->
+            <!--                    android:text="Quantity:"-->
+            <!--                    android:textAppearance="?android:attr/textAppearanceMedium"-->
+            <!--                    android:textColor="#121212"-->
+            <!--                    android:textSize="17dp" />-->
+
+            <!--                <EditText-->
+            <!--                    android:id="@+id/mnQty"-->
+            <!--                    android:layout_width="150dp"-->
+            <!--                    android:layout_height="55dp"-->
+            <!--                    android:layout_below="@+id/textView"-->
+            <!--                    android:layout_marginStart="25dp"-->
+            <!--                    android:background="@drawable/et_custom"-->
+            <!--                    android:focusable="true"-->
+            <!--                    android:hint="Enter Quantity"-->
+            <!--                    android:inputType="number"-->
+            <!--                    android:maxLength="3"-->
+            <!--                    android:padding="15dp" />-->
+            <!--            </LinearLayout>-->
+            <LinearLayout
+                android:id="@+id/editCategory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/editExpiry"
+                android:visibility="gone"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="15dp"
+                android:orientation="horizontal"
+                android:weightSum="10">
+
+                <TextView
+                    android:id="@+id/textView9"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/result_view"
+                    android:layout_marginStart="9dp"
+                    android:text="Category:"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    android:textColor="#121212"
+                    android:textSize="17dp" />
+
+                <Spinner
+                    android:id="@+id/mnCategory"
+                    android:layout_width="235dp"
+                    android:layout_height="55dp"
+                    android:layout_below="@+id/textView"
+                    android:layout_marginStart="15dp"
+                    android:background="@drawable/et_custom"
+                    android:focusable="true"
+                    android:hint="MM/YYYY"
+                    android:inputType="date"
+                    android:padding="15dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/editBatch"
+                android:layout_marginTop="27dp"
+                android:orientation="horizontal"
+                android:weightSum="20">
+
+                <TextView
+                    android:id="@+id/btn_Cancel"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="15dp"
+                    android:layout_weight="10"
+                    android:background="@drawable/red_alert"
+                    android:drawableLeft="@drawable/ic_cancel"
+                    android:gravity="center"
+                    android:padding="15dp"
+                    android:text="Cancel"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16dp"
+                    android:textStyle="bold"
+
+                    />
+
+                <TextView
+                    android:id="@+id/btn_Confirm"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center_vertical"
+                    android:layout_margin="15dp"
+                    android:layout_weight="10"
+                    android:background="@drawable/green_alert"
+                    android:drawableStart="@drawable/ic_check"
+                    android:gravity="center"
+                    android:padding="15dp"
+                    android:text="Confirm"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16dp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rounded_rectangle_background"
+    tools:context="com.orbo.allscan_erp_invoice.CameraOrboActivity">
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottom_layout">
+        <RadioGroup
+            android:id="@+id/packageTypeGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentStart="true"
+            android:layout_marginTop="36dp"
+            android:layout_marginStart="20dp"
+            android:background="@drawable/bg_white_rounded"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:elevation="4dp">
+
+            <RadioButton
+                android:id="@+id/rb_shipper"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:paddingHorizontal="4dp"
+                android:paddingVertical="4dp"
+                android:text="Shipper"
+                android:textColor="@android:color/black"
+                android:textSize="15sp"
+                android:buttonTint="@color/black" />
+
+            <RadioButton
+                android:id="@+id/rb_box"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:paddingHorizontal="4dp"
+                android:paddingVertical="4dp"
+                android:text="Box"
+                android:textColor="@android:color/black"
+                android:textSize="15sp"
+                android:buttonTint="@color/black" />
+
+            <RadioButton
+                android:id="@+id/rb_strip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:paddingHorizontal="4dp"
+                android:paddingVertical="4dp"
+                android:text="Strip"
+                android:textColor="@android:color/black"
+                android:textSize="15sp"
+                android:buttonTint="@color/black"
+                android:checked="true" />
+        </RadioGroup>
+
+
+        <com.otaliastudios.cameraview.CameraView
+            android:id="@+id/camera"
+            android:layout_width="match_parent"
+
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_gravity="center"
+            android:keepScreenOn="true"
+            app:cameraAudio="off"
+            app:cameraAutoFocusMarker="@string/cameraview_default_autofocus_marker"
+            app:cameraEngine="camera1"
+            app:cameraExperimental="true"
+            app:cameraFacing="back"
+            app:cameraFlash="off"
+            app:cameraGestureLongTap="none"
+            app:cameraGesturePinch="zoom"
+            app:cameraGestureScrollHorizontal="filterControl1"
+            app:cameraGestureScrollVertical="exposureCorrection"
+            app:cameraGestureTap="autoFocus"
+            app:cameraGrid="off"
+            app:cameraMode="picture"
+            app:cameraPictureSizeAspectRatio="4:3"
+            app:cameraPlaySounds="false"
+            app:cameraPreview="glSurface"
+            app:cameraRequestPermissions="true"
+
+            app:cameraUseDeviceOrientation="false"
+            app:cameraVideoSizeAspectRatio="4:3">
+
+
+            <ImageView
+                android:id="@+id/camera_overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                app:layout_drawOnPictureSnapshot="false"
+                app:layout_drawOnPreview="true"
+                app:layout_drawOnVideoSnapshot="false" />
+        </com.otaliastudios.cameraview.CameraView>
+
+
+        <LinearLayout
+            android:id="@+id/mdll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:orientation="horizontal"
+            android:weightSum="100">
+
+
+            <com.e.orbocropmodule.RealtimeBlurView
+                android:id="@+id/leftblur"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0"
+                android:alpha="0.9"
+                app:realtimeBlurRadius="10dp"
+                app:realtimeOverlayColor="#88FFFFFF" />
+
+            <RelativeLayout
+                android:id="@+id/bounding_box_view"
+                android:layout_width="0dp"
+                android:layout_height="100dp"
+                android:layout_centerInParent="true"
+                android:layout_weight="100"
+                android:background="@drawable/border_red">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:text="+"
+                    android:textColor="#FFFFFF"
+                    android:textSize="44sp"></TextView>
+
+
+            </RelativeLayout>
+
+            <com.e.orbocropmodule.RealtimeBlurView
+                android:id="@+id/rightblur"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0"
+                android:alpha="0.9"
+                app:realtimeBlurRadius="10dp"
+                app:realtimeOverlayColor="#88FFFFFF" />
+        </LinearLayout>
+
+        <com.e.orbocropmodule.RealtimeBlurView
+            android:id="@+id/b1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@id/mdll"
+            android:alpha="0.9"
+            app:realtimeBlurRadius="10dp"
+            app:realtimeOverlayColor="#88FFFFFF" />
+
+        <com.e.orbocropmodule.RealtimeBlurView
+            android:id="@+id/b2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@id/mdll"
+            android:layout_below="@id/mdll"
+            android:layout_alignParentBottom="true"
+            android:alpha="0.9"
+            app:realtimeBlurRadius="10dp"
+            app:realtimeOverlayColor="#88FFFFFF" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/mdll"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/rounded_rectangle_white"
+            android:padding="10dp"
+            android:text="Focus inside"
+            android:textColor="@android:color/black"
+            android:textSize="16sp" />
+
+    </RelativeLayout>
+
+
+    <LinearLayout
+        android:id="@+id/bottom_layout"
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="15"
+            android:orientation="vertical">
+
+
+            <ImageView
+                android:id="@+id/btn_gallery_preview"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_margin="10dp"
+                android:layout_weight="20"
+
+                android:src="@drawable/image_outline">
+
+            </ImageView>
+
+            <TextView
+                android:id="@+id/textView2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_gravity="center"
+                android:layout_weight="15"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/auto_capture"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center_vertical"
+                    android:layout_margin="3dp"
+                    android:layout_weight="5"
+                    android:background="@drawable/rounded_rectangle_primary"
+                    android:gravity="center"
+                    android:padding="15dp"
+                    android:text="Auto🎥 : ON"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/btn_capture"
+            android:layout_width="0dp"
+            android:layout_height="101dp"
+            android:layout_margin="20dp"
+            android:layout_weight="10"
+            android:src="@drawable/btn_camera_all"
+
+            android:text="photo" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:layout_weight="15"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="30"></View>
+
+            <TextView
+                android:id="@+id/count"
+                android:layout_width="119dp"
+                android:layout_height="wrap_content"
+                android:gravity="center" />
+
+            <LinearLayout
+
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="60"
+                android:orientation="horizontal"
+                android:weightSum="20">
+
+                <TextView
+                    android:id="@+id/zoomout"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center_vertical"
+                    android:layout_margin="5dp"
+                    android:layout_weight="10"
+                    android:background="@drawable/rounded_rectangle_primary"
+                    android:gravity="center"
+                    android:text="--"
+
+                    />
+
+                <TextView
+                    android:id="@+id/zoominn"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center_vertical"
+                    android:layout_margin="5dp"
+                    android:layout_weight="10"
+                    android:background="@drawable/rounded_rectangle_primary"
+                    android:gravity="center"
+                    android:text="+" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_gravity="center"
+                android:layout_weight="60"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/done"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center_vertical"
+                    android:layout_margin="5dp"
+                    android:layout_weight="5"
+                    android:background="@drawable/rounded_rectangle_primary"
+                    android:gravity="center"
+                    android:padding="15dp"
+                    android:text="Done" />
+
+                <ProgressBar
+                    android:id="@+id/pBar"
+                    style="?android:attr/progressBarStyleLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/btnShow"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginLeft="25dp"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+
+
+
+
+    <include
+        android:id="@+id/after_capture_preview_container"
+        layout="@layout/after_capture_preview_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_margin="30dp"></include>
+
+    <ImageView
+        android:id="@+id/barcode_off"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="20dp"
+        android:layout_alignParentRight="true"
+        android:src="@drawable/barcode_icon"></ImageView>
+
+    <ImageView
+        android:id="@+id/barcode_on"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentRight="true"
+        android:src="@drawable/barcode_icon"
+        android:visibility="gone"></ImageView>
+
+    <TextView
+        android:id="@+id/dot_matrix_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_margin="20dp"
+        android:text="ONLY BARCODE"
+        android:visibility="gone"></TextView>
+
+</RelativeLayout>

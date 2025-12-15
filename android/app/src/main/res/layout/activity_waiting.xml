@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <!--    <EditText-->
+    <!--        android:layout_marginTop="45dp"-->
+    <!--        android:layout_marginLeft="16dp"-->
+    <!--        android:layout_marginRight="16dp"-->
+    <!--        android:id="@+id/ip_address"-->
+    <!--        android:background="@drawable/et_custom"-->
+    <!--        android:textColorHint="#D3D3D3"-->
+    <!--        android:hint="Please Enter Server IP Address"-->
+    <!--        android:padding="15dp"-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:textColor="#000000"-->
+    <!--        android:layout_height="wrap_content"/>-->
+
+
+    <!--    <EditText-->
+    <!--        android:layout_below="@+id/ip_address"-->
+    <!--        android:layout_marginTop="15dp"-->
+    <!--        android:layout_marginLeft="16dp"-->
+    <!--        android:layout_marginRight="16dp"-->
+    <!--        android:id="@+id/session_id"-->
+    <!--        android:background="@drawable/et_custom"-->
+    <!--        android:hint="Enter SESSION ID"-->
+    <!--        android:padding="15dp"-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:layout_height="wrap_content">-->
+
+    <!--    </EditText>-->
+    <EditText
+        android:id="@+id/ip_address"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="45dp"
+        android:layout_marginRight="16dp"
+        android:background="@drawable/et_custom"
+        android:hint="Eg. 192.168.1.9:1234"
+        android:padding="15dp"
+        android:textColor="#000000"
+        android:textColorHint="#D3D3D3"
+        android:visibility="gone" />
+
+
+    <!--    <EditText-->
+    <!--        android:layout_below="@+id/ip_address"-->
+    <!--        android:layout_marginTop="15dp"-->
+    <!--        android:layout_marginLeft="16dp"-->
+    <!--        android:layout_marginRight="16dp"-->
+    <!--        android:id="@+id/session_id"-->
+    <!--        android:background="@drawable/et_custom"-->
+    <!--        android:hint="Enter SESSION ID"-->
+    <!--        android:padding="15dp"-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:layout_height="wrap_content">-->
+
+    <!--    </EditText>-->
+
+
+    <Button
+        android:id="@+id/ip_address_btn"
+
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/ip_address"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="27dp"
+        android:background="@drawable/rounded_corner"
+        android:text="submit"
+        android:textColor="#ffffff"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/or"
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/ip_address_btn"
+        android:layout_marginVertical="10dp"
+        android:text="OR"
+        android:textAlignment="center"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/qr_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/or"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="80dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/rounded_corner"
+        android:drawableRight="@drawable/ic_baseline_qr_code_scanner_24"
+        android:drawablePadding="9dp"
+        android:paddingHorizontal="20dp"
+        android:text="Scan"
+        android:textColor="#ffffff"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+
+
+    <LinearLayout
+        android:id="@+id/layout_mcfa"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/qr_btn"
+        android:layout_marginVertical="20dp">
+
+        <TextView
+            android:id="@+id/mcfa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mandatory Conditions for AllScan"
+            android:textAlignment="center"
+            android:textColor="#000000"
+            android:textStyle="bold" />
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/asb"
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/layout_mcfa">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="30dp"
+
+            android:text="1. AllScan Scanning Box"
+            android:textAlignment="textStart"
+            android:textColor="#000000"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/buyone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/asb">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="30dp"
+            android:autoLink="web"
+
+            android:text="Buy 1 (Rs. 1500) - https://amzn.eu/d/iq0tPhD"
+            android:textAlignment="textStart"
+            android:textColor="#000000" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/buyten"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/buyone"
+        android:orientation="horizontal">
+
+<!--        <TextView-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginLeft="30dp"-->
+<!--            android:layout_marginRight="20dp"-->
+<!--            android:autoLink="web"-->
+
+<!--            android:text="Buy 10 (Rs. 1000 each) - https://www.grob.co.in/products/all-scan-box-pack-of-10"-->
+<!--            android:textAlignment="textStart"-->
+<!--            android:textColor="#000000" />-->
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/smohv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/buyten"
+        android:layout_marginTop="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="30dp"
+            android:text="2. Specific Mobile or Higher Version"
+            android:textAlignment="textStart"
+            android:textColor="#000000"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/rm"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/smohv">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="30dp"
+            android:layout_marginRight="20dp"
+            android:autoLink="web"
+            android:text="a) Redmi Note 13 5g 108MP Camera 6GB RAM"
+            android:textAlignment="textStart"
+            android:textColor="#000000" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/mr"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rm"
+        android:orientation="horizontal">
+
+<!--        <TextView-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginLeft="30dp"-->
+<!--            android:layout_marginRight="20dp"-->
+<!--            android:autoLink="web"-->
+<!--            android:text="b) Motorola G72 - Rs. 15,000"-->
+<!--            android:textAlignment="textStart"-->
+<!--            android:textColor="#000000" />-->
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/rmc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/mr"
+        android:orientation="horizontal">
+
+<!--        <TextView-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginLeft="30dp"-->
+<!--            android:layout_marginRight="20dp"-->
+<!--            android:autoLink="web"-->
+<!--            android:text="c) Realme C53 6GB 108 MP Camera - Rs. 11,000"-->
+<!--            android:textAlignment="textStart"-->
+<!--            android:textColor="#000000" />-->
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/redmi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rmc"
+        android:orientation="horizontal">
+
+<!--        <TextView-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginLeft="30dp"-->
+<!--            android:layout_marginRight="20dp"-->
+<!--            android:autoLink="web"-->
+<!--            android:text="d) Redmi Note 12 6GB - Rs. 12,000"-->
+<!--            android:textAlignment="textStart"-->
+<!--            android:textColor="#000000" />-->
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/usb"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/redmi"
+        android:layout_marginVertical="20dp"
+        android:orientation="horizontal">
+
+<!--        <TextView-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginLeft="30dp"-->
+<!--            android:layout_marginRight="30dp"-->
+<!--            android:autoLink="web"-->
+<!--            android:text="3. USB Cooling Fan - Rs. 600(optional for heavy usage) - https://amzn.eu/d/iTRsj9W"-->
+<!--            android:textAlignment="textStart"-->
+<!--            android:textColor="#000000"-->
+<!--            android:textStyle="bold" />-->
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/dd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/usb">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginVertical="10dp"
+            android:autoLink="web"
+            android:text="7 days free trial Rs. 6000 per login per year thereafter (Rs 500 per month)"
+            android:textAlignment="center"
+            android:textColor="#FF0000"
+            android:textStyle="bold" />
+
+
+    </LinearLayout>
+
+
+
+    <LinearLayout
+        android:id="@+id/fe"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/dd">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:autoLink="web"
+            android:text="Follow Every Step of User Training Video for Best Results https://youtu.be/EKeof3OiB8s"
+            android:textAlignment="center"
+            android:textColor="#FF0000"
+            android:textStyle="bold" />
+
+
+    </LinearLayout>
+
+
+
+
+    <LinearLayout
+        android:visibility="gone"
+        android:id="@+id/ll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_centerInParent="true"
+        android:background="#FFFFFF"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/waiting_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Awaiting Connection"
+            android:textColor="#000000"
+            android:visibility="invisible" />
+
+        <com.agrawalsuneet.dotsloader.loaders.LazyLoader
+            android:id="@+id/lazyLoader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="20dp"
+            android:layout_marginTop="30dp"
+            android:visibility="invisible"
+            app:lazyloader_animDur="800"
+            app:lazyloader_dotsDist="10dp"
+            app:lazyloader_dotsRadius="9dp"
+            app:lazyloader_firstDelayDur="150"
+            app:lazyloader_firstDotColor="#9F9F9F"
+            app:lazyloader_interpolator="@android:anim/decelerate_interpolator"
+            app:lazyloader_secondDelayDur="300"
+            app:lazyloader_secondDotColor="#9F9F9F"
+            app:lazyloader_thirdDotColor="#9F9F9F" />
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/logout_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/ll"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="150dp"
+        android:background="@drawable/rounded_corner_red"
+        android:text="Logout"
+        android:textColor="#ffffff"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/version"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:text="V 1.0.3"
+        android:textAlignment="center"
+        android:textColor="@color/black"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+</RelativeLayout>

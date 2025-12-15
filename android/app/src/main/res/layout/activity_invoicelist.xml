@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context="com.orbo.allscan_erp_invoice.InvoiceList">
+    <!-- RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_marginBottom="70dp"
+        tools:listitem="@layout/associated_invoice_item"
+        android:id="@+id/recyclerView_recycler_invoice"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <!-- LinearLayout for the buttons at the bottom -->
+    <LinearLayout
+        android:id="@+id/button_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="16dp"
+        android:layout_alignParentEnd="true"
+        android:paddingEnd="16dp"
+        android:paddingStart="16dp">
+
+        <!-- First button (Scan) -->
+
+        <!-- Second button (Optional, can change text and functionality) -->
+        <Button
+            android:id="@+id/button_other_action"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Send Email"/>
+<!--        <Button-->
+<!--            android:id="@+id/button_shipper"-->
+<!--            android:layout_width="0dp"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_weight="1"-->
+<!--            android:text="Shipper"/>-->
+        <Button
+            android:id="@+id/button_scan_invoice"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Scan"
+            android:layout_marginEnd="8dp"/> <!-- Space between buttons -->
+
+    </LinearLayout>
+
+</RelativeLayout>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/remark_dialog">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="27dp"
+        android:paddingVertical="18dp">
+
+        <TextView
+            android:id="@+id/textView_remark"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:text="Remark"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/editText_remark"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/textView_remark"
+            android:background="@drawable/et_custom"
+            android:hint="Enter Remark"
+            android:minHeight="48dp"
+            android:padding="9dp"
+            android:singleLine="true"
+            android:textColor="@color/black"
+            android:textColorHint="#a9a9a9"
+            android:textSize="15sp" />
+
+        <EditText
+            android:id="@+id/editText_lrDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/editText_remark"
+            android:layout_marginVertical="9dp"
+            android:background="@drawable/et_custom"
+            android:clickable="true"
+            android:drawableEnd="@drawable/ic_round_calendar_month_24"
+            android:focusable="false"
+            android:hint="Select LR Date"
+            android:longClickable="false"
+            android:minHeight="48dp"
+            android:padding="9dp"
+            android:textColor="@color/black"
+            android:textColorHint="#a9a9a9"
+            android:textSize="15sp" />
+
+
+        <EditText
+            android:id="@+id/editText_received"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/editText_lrDate"
+            android:background="@drawable/et_custom"
+            android:clickable="true"
+            android:drawableEnd="@drawable/ic_round_calendar_month_24"
+            android:focusable="false"
+            android:hint="Select Received Date"
+            android:longClickable="false"
+            android:minHeight="48dp"
+            android:padding="9dp"
+            android:textColor="@color/black"
+            android:textColorHint="#a9a9a9"
+            android:textSize="15sp" />
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/editText_received"
+            android:layout_marginTop="27dp"
+            app:justifyContent="space_evenly">
+
+            <Button
+                android:id="@+id/button_done"
+                android:layout_width="120dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_corner"
+                android:text="done" />
+
+            <Button
+                android:id="@+id/button_cancel"
+                android:layout_width="120dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_corner"
+                android:text="cancel" />
+        </com.google.android.flexbox.FlexboxLayout>
+
+
+    </RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
